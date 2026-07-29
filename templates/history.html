@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="5">
+    <title>History - Environment Monitor</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; background: #1a1a2e; color: white; text-align: center; padding: 40px; }
+        .chart-container { background: #16213e; border-radius: 12px; padding: 20px; margin: 20px auto; max-width: 800px; }
+        a { color: #0f9b8e; }
+    </style>
+</head>
+<body>
+    <h1>History</h1>
+    <p><a href="/">Back to Live View</a></p>
+
+    <div class="chart-container">
+        <h3>Light</h3>
+        <canvas id="lightChart"></canvas>
+    </div>
+
+    <div class="chart-container">
+        <h3>Humidity (%)</h3>
+        <canvas id="humidityChart"></canvas>
+    </div>
+
+    <div class="chart-container">
+        <h3>Temperature (°C)</h3>
+        <canvas id="tempChart"></canvas>
+    </div>
+
+    <script>
+        const lightLabels = {{ light | map(attribute='timestamp') | list | tojson }};
+        const lightValues = {{ light | map(attribute='raw_value') | list | tojson }};
+
+        const humidityLabels = {{ humidity | map(attribute='timestamp') | list | tojson }};
+        const humidityValues = {{ humidity | map(attribute='raw_value') | list | tojson }};
+
+        const tempLabels = {{ temperature | map(attribute='timestamp') | list | tojson }};
+        const tempValues = {{ temperature | map(attribute='raw_value') | list | tojson }};
+
+        function makeChart(canvasId, labels, values, label, color) {
+            new Chart(document.getElementById(canvasId), {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: label,
+                        data: values,
+                        borderColor: color,
+                        tension: 0.3,
+                        fill: false
+                    }]
+                },
+                options: {
+                    scales: {
+                        x: { ticks: { color: '#888', maxTicksLimit: 6 } },
+                        y: { ticks: { color: '#888' } }
+                    },
+                    plugins: {
+                        legend: { labels: { color: '#fff' } }
+                    }
+                }
+            });
+        }
+
+        makeChart('lightChart', lightLabels, lightValues, 'Light', '#f9c74f');
+        makeChart('humidityChart', humidityLabels, humidityValues, 'Humidity', '#43aa8b');
+        makeChart('tempChart', tempLabels, tempValues, 'Temperature', '#f3722c');
+    </script>
+</body>
+</html>

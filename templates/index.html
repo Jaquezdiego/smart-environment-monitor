@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="3">
+    <title>Environment Monitor</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #1a1a2e; color: white; text-align: center; padding: 40px; }
+        .card { display: inline-block; background: #16213e; border-radius: 12px; padding: 20px 40px; margin: 10px; border: 2px solid transparent; }
+        .card.alert { border-color: #e74c3c; box-shadow: 0 0 15px rgba(231, 76, 60, 0.5); }
+        .value { font-size: 2.5em; font-weight: bold; }
+        .category { font-size: 1.2em; color: #0f9b8e; }
+        .card.alert .category { color: #e74c3c; }
+        .timestamp { font-size: 0.8em; color: #888; }
+        .alert-label { color: #e74c3c; font-weight: bold; font-size: 0.9em; margin-top: 5px; }
+        a { color: #0f9b8e; }
+    </style>
+</head>
+<body>
+    <h1>Smart Environment Monitor</h1>
+
+    <div class="card {{ 'alert' if light_alert else '' }}">
+        <h3>Light</h3>
+        <div class="value">{{ light.raw_value if light else "N/A" }}</div>
+        <div class="category">{{ light.category if light else "" }}</div>
+        <div class="timestamp">{{ light.timestamp if light else "" }}</div>
+        {% if light_alert %}<div class="alert-label">⚠ Alert</div>{% endif %}
+    </div>
+
+    <div class="card {{ 'alert' if humidity_alert else '' }}">
+        <h3>Humidity</h3>
+        <div class="value">{{ humidity.raw_value if humidity else "N/A" }}%</div>
+        <div class="category">{{ humidity.category if humidity else "" }}</div>
+        <div class="timestamp">{{ humidity.timestamp if humidity else "" }}</div>
+        {% if humidity_alert %}<div class="alert-label">⚠ Alert</div>{% endif %}
+    </div>
+
+    <div class="card {{ 'alert' if temperature_alert else '' }}">
+        <h3>Temperature</h3>
+        <div class="value">{{ temperature.raw_value if temperature else "N/A" }}°C</div>
+        <div class="category">{{ temperature.category if temperature else "" }}</div>
+        <div class="timestamp">{{ temperature.timestamp if temperature else "" }}</div>
+        {% if temperature_alert %}<div class="alert-label">⚠ Alert</div>{% endif %}
+    </div>
+
+    <p><a href="/dashboard">Refresh now</a> &nbsp;|&nbsp; <a href="/trends">View History</a> &nbsp;|&nbsp; <a href="/">Home</a></p>
+</body>
+</html>
